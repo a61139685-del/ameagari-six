@@ -125,7 +125,10 @@ aside .post span{font-size:inherit}
 #tKeys.compass{display:grid;grid-template-columns:repeat(3,1fr);max-width:270px;margin:auto}
 .compass button:first-child{grid-column:2}.compass button:nth-child(2){grid-column:1}.compass button:nth-child(3){grid-column:3}.compass button:last-child{grid-column:2}
 .which button:hover,#tKeys button:hover{background:#f2dec3}
-@media(prefers-reduced-motion:reduce){#tHead{transition:none}}</style></head>
+@media(prefers-reduced-motion:reduce){#tHead{transition:none}}#chain-choices input{flex:1;min-width:0;background:white;color:#483426;border:1px solid #d8b9a5;border-radius:22px;font-size:16px;padding:9px 13px}
+#chain-choices input~button{flex:0 0 56px}#chain-choices input~button:last-child{background:var(--rust);color:white}
+#chain-prompt{padding-inline:8px}#chain-choices{flex-shrink:0}
+</style></head>
 <body>
 <main>
 <aside><div class="post">ふたりの記録 <span>2020 — 2026</span></div>
@@ -279,7 +282,7 @@ const bg=document.querySelector('audio'), previews=[], full=document.createEleme
    buttons(['再玩一次','回到聊天'],i=>i?game.close():start())
  }
 })();
-</script><dialog id="idioms" aria-labelledby="chain-title">
+</script><script defer src="words.js?v=1"></script><dialog id="idioms" aria-labelledby="chain-title">
 <div class="chain-head"><span>👶</span><strong id="chain-title">成語接龍</strong><button aria-label="回到聊天" id="backChat">×</button></div>
 <div id="chain-log" aria-live="polite"></div>
 <div id="chain-prompt"></div><div id="chain-choices"></div>
@@ -287,12 +290,32 @@ const bg=document.querySelector('audio'), previews=[], full=document.createEleme
 <script>
 (()=>{
 const box=document.querySelector('#idioms'), history=box.querySelector('#chain-log'), choices=box.querySelector('#chain-choices'), prompt=box.querySelector('#chain-prompt');
-const rounds=[
- ['情投意合','天長地久','情投意合','兩小無猜'],
- ['合二為一','合二為一','一往情深','相見恨晚'],
- ['一見傾心','朝朝暮暮','比翼雙飛','一見傾心']
-];
-let step=0,locked=false;
+const dictionary=new Map(),starts=new Map(),sounds=new Map();
+function add(map,k,w){if(!map.has(k))map.set(k,[]);map.get(k).push(w)}
+function prepare(){
+ if(dictionary.size)return;
+ for(const [key,terms] of Object.entries(window.chainTerms||{})){
+ const [first,last]=key.split(',');
+ for(let i=0;i<terms.length;i+=4){
+ const word=terms.slice(i,i+4);
+ dictionary.set(word,last);add(starts,word[0],word);add(sounds,first,word)
+ }}
+}
+const favourites='合二為一 合情合理 合而為一 海闊天空 海納百川 海誓山盟 天長地久 天馬行空 意氣風發 深入人心 深入淺出 鍾靈毓秀 手舞足蹈 足智多謀 開門見山 開天闢地 心花怒放 心想事成 心滿意足 一帆風順 一心一意 一鳴驚人 一舉兩得 一石二鳥 一往情深 得心應手 大快人心 大開眼界 大有可為 水落石出 水到渠成 落花流水 萬事如意 山明水秀 十全十美 不約而同 無微不至 人山人海 風和日麗 生生不息 飲水思源 美不勝收 如魚得水'.split(' ');
+const used=new Set();
+let step=0,locked=false,need='',field,send,hint;
+const free=(map,k)=> (map.get(k)||[]).filter(w=>!used.has(w));
+function shuffledPick(list){return list[Math.floor(Math.random()*list.length)]}
+function replyTo(w){
+ let list=free(starts,w[3]),sound=false;
+ if(!list.length){sound=true;list=free(sounds,dictionary.get(w))}
+ let viable=list.filter(x=>(starts.get(x[3])||[]).some(y=>!used.has(y)&&y!==x));
+ if(!viable.length&&!sound){sound=true;viable=free(sounds,dictionary.get(w)).filter(x=>(starts.get(x[3])||[]).some(y=>!used.has(y)&&y!==x))}
+ const familiar=favourites.filter(x=>viable.includes(x));
+ const easy=viable.filter(x=>starts.get(x[3]).length>=10);
+ const word=shuffledPick(familiar.length?familiar:easy.length?easy:viable);
+ return {word,sound};
+}
 function line(txt,mine=false,mark=false){
  const b=document.createElement('div');b.className=mine?'chain-me':'chain-him';
  if(mark){b.textContent=txt.slice(0,-1);const last=document.createElement('b');last.textContent=txt.slice(-1);b.append(last)}
@@ -302,28 +325,50 @@ function line(txt,mine=false,mark=false){
 function option(txt,action){
  const b=document.createElement('button');b.textContent=txt;b.onclick=()=>action(b);choices.append(b);
 }
-function render(){
- choices.replaceChildren();
- const last=(step?rounds[step-1][0]:'一見鍾情').slice(-1);
- prompt.textContent='第 '+(step+1)+'／3 回合　接「'+last+'」開頭的成語';
- for(const word of rounds[step].slice(1))option(word,async b=>{
-  if(locked)return;
-  if(word!==rounds[step][0]){b.disabled=true;prompt.textContent='再試試看，第一個字是「'+last+'」哦！';return}
-  locked=true;line(word,true,step<2);step++;choices.replaceChildren();prompt.textContent=step===3?'👶 正在輸入⋯':'接對了！';
-  await new Promise(r=>setTimeout(r,step===3?850:420));
-  if(step<3)render();
-  else{
-    line('最後一個換我接！');line('心心相印 ♡');
-    
-    if(box.open)await new Promise(r=>setTimeout(r,900));
-    line('老婆，六年了。從漁光島那天到現在，跟妳約會，我還是會期待好久。');
-    prompt.textContent='三題都接對了！';option('再玩一次',reset);option('回到聊天',()=>box.close());
-  }
-  locked=false;
+
+function status(){return '已接 '+step+'／5　'+(need?'換妳接「'+need+'」':'換妳起頭')}
+function reset(){
+ prepare();if(!dictionary.size){prompt.textContent='詞庫還沒載好，請重新整理網頁。';return}
+ step=0;used.clear();history.replaceChildren();choices.replaceChildren();
+ const opening='一見鍾情';used.add(opening);need='情';
+ line('老婆，這次來真的！接上一個成語的最後一個字，不能重複哦。');line(opening,false,true);
+ field=document.createElement('input');field.placeholder='輸入四字成語';field.autocomplete='off';field.enterKeyHint='send';field.setAttribute('aria-label','輸入四字成語');
+ choices.append(field);
+ option('提示',()=>{
+  const list=need?free(starts,need):favourites.filter(x=>dictionary.has(x)&&!used.has(x));
+  const suggestion=shuffledPick(favourites.filter(x=>list.includes(x)))||shuffledPick(list);
+  if(suggestion)prompt.textContent='提示　'+suggestion+'　·　已接 '+step+'／5';
  });
+ hint=choices.lastChild;option('送出',submit);send=choices.lastChild;
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit()}};
+ field.oninput=()=>{if(!locked)prompt.textContent=status()};
+ prompt.textContent=status()
 }
-function reset(){if(locked)return;step=0;history.replaceChildren();line('老婆，陪我玩三回合好不好？我先！');line('一見鍾情',false,true);render()}
+async function submit(){
+ if(locked)return;
+ const word=field.value.normalize('NFC').replace(/[\s，。！？!?,.]/g,'');
+ if(!/^[一-鿿]{4}$/.test(word)){prompt.textContent='要輸入四個中文字哦！';return}
+ if(used.has(word)){prompt.textContent='這個接過了，再想一個吧！';return}
+ if(need&&word[0]!==need){prompt.textContent='第一個字要是「'+need+'」哦！';return}
+ if(!dictionary.has(word)){prompt.textContent='詞庫裡找不到這個成語，換一個試試看。';return}
+ locked=true;used.add(word);step++;field.value='';field.readOnly=hint.disabled=send.disabled=true;
+ line(word,true,step<5);prompt.textContent='👶 正在輸入⋯';
+ await new Promise(r=>setTimeout(r,step===5?1250:750));
+ if(step===5){
+  line('好吧這次我輸了!');prompt.textContent='妳贏了！　5／5';choices.replaceChildren();
+  option('再玩一次',reset);option('回到聊天',()=>box.close())
+ }else{
+  const next=replyTo(word);
+  if(next.word){
+   if(next.sound)line('這個字不好接，借個同音字哦！');
+   line(next.word,false,true);used.add(next.word);need=next.word[3]
+  }else{line('這個尾字我接不下去，換妳起頭！');need=''}
+  field.readOnly=hint.disabled=send.disabled=false;prompt.textContent=status();
+ }
+ locked=false
+}
 document.querySelector('#chainStart').onclick=()=>{document.querySelector('#arcade').close();box.showModal();if(!history.childElementCount)reset();history.scrollTop=history.scrollHeight};
+window.addEventListener('DOMContentLoaded',()=>{if(box.open&&!history.childElementCount)reset()});
 document.querySelector('#backChat').onclick=()=>box.close();
 })();
 </script></body></html>
