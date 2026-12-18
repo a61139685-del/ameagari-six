@@ -20,7 +20,7 @@ async function ask(i){
  await say(qs[i]);if(i===2)return blanks();
  const choices=i?['4 年','5 年','6 年']:['漁光島','麥當勞','電影院'];
  function options(){
- reply.innerHTML='<label>第 '+(i+1)+' 題 ／ 共 3 題　·　點一下回覆</label><div class="options"></div>';
+ reply.innerHTML='<label>第 '+(i+1)+' 題 ／ 共 4 題　·　點一下回覆</label><div class="options"></div>';
  choices.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v;$('.options').append(b);b.onclick=async()=>{
  reply.replaceChildren();msg(v,true);
  if(j!==i){await say(i?'再算算看，離那天還有多久？':'再想一下，那天有海風喔。');return options()}
@@ -31,7 +31,7 @@ async function ask(i){
  }options()
 }
 function blanks(){
- reply.innerHTML='<label>最後一題　·　三格都填好就可以送出囉</label><form autocomplete="off"><input aria-label="第一件" placeholder="第一件" maxlength="36" required><input aria-label="第二件" placeholder="第二件" maxlength="36" required><input aria-label="第三件" placeholder="第三件" maxlength="36" required><button disabled>送出</button></form>';
+ reply.innerHTML='<label>第 3 題 ／ 共 4 題　·　三格都填好就可以送出囉</label><form autocomplete="off"><input aria-label="第一件" placeholder="第一件" maxlength="36" required><input aria-label="第二件" placeholder="第二件" maxlength="36" required><input aria-label="第三件" placeholder="第三件" maxlength="36" required><button disabled>送出</button></form>';
  const f=$('#reply form'),values=()=>[...f.querySelectorAll('input')].map(x=>x.value.trim());f.oninput=()=>f.querySelector('button').disabled=!values().every(Boolean);
  f.onsubmit=async e=>{e.preventDefault();if(!values().every(Boolean))return;
  msg(values().join('、'),true);reply.replaceChildren();movie.preload='auto';movie.load();
@@ -52,14 +52,31 @@ async function surprise(){
  for(const [line,ms] of [['我知道妳一定很順利就到這裡，',2000],['因為妳總是記得好多東西。',2250],['謝謝妳把好多重要的照片都放在心裡。',3050],['但我好怕我忘記，',1950],['所以妳看⋯⋯',1950]]){
  let p=document.createElement('p');p.textContent=line;$('#letter').append(p);await wait(ms)
  }
- for(let i=10;i>=0;i--){audio.volume=.029*i;await wait(65)}audio.pause();$('#letter').hidden=true;$('#cinema').hidden=false;play()
+ for(let i=10;i>=0;i--){audio.volume=.029*i;await wait(65)}audio.pause();
+ const letter=$('#letter');
+ letter.innerHTML=`<div style="animation:enter .5s both;width:min(90vw,420px)">
+ <small style="color:var(--rust)">最後一題</small>
+ <p id="lastQ">我們最常講的三個字</p>
+ <form autocomplete="off" style="margin:26px 0 0">
+ <input aria-labelledby="lastQ" placeholder="寫在這裡" style="width:58%;padding:10px;border-radius:24px" enterkeyhint="send" required>
+ <button type="submit">送出</button></form>
+ <div role="status" style="min-height:42px;padding-top:16px;color:var(--rust)"></div></div>`;
+ const input=letter.querySelector('input');
+ letter.querySelector('form').onsubmit=e=>{
+  e.preventDefault();
+  if(input.value.trim()!=='我愛你'){
+   letter.querySelector('[role=status]').textContent='再想想看，我們常常說的那三個字。';
+   input.focus();input.select();return
+  }
+  input.blur();letter.hidden=true;$('#cinema').hidden=false;play()
+ }
 }
 async function play(){ $('#start').hidden=true;$('#end').hidden=true;try{await movie.play()}catch{$('#start').hidden=false}}
 $('#start').onclick=play;movie.onplaying=()=>$('#start').hidden=true;
 movie.onended=()=>$('#end').hidden=false;
 $('#again').onclick=()=>{movie.currentTime=0;play()};$('#reset').onclick=()=>location.reload();
-msg('六週年快樂，妳在嗎？');msg(13,false,true);
-(async()=>{await say('有個小驚喜想給妳。\n先陪我回想三件事，好不好？',520);await ask(0)})();
+msg('老婆早安!今天也要一起加油哦');msg(13,false,true);
+(async()=>{await say('老婆我問妳哦',520);await ask(0)})();
 const callBox=$('#call'),thanks=$('#thanks'),viewer=$('#viewer');let timer,idx=0;
 $('#hang').innerHTML=$('#phone').innerHTML;
 $('#phone').onclick=()=>{
