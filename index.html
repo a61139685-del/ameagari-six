@@ -106,7 +106,26 @@ aside .post span{font-size:inherit}
 #chain-choices button:disabled{opacity:.45}
 #chain-choices button:enabled:hover{background:#ae5039;color:white}
 @media(max-width:360px){footer{padding-inline:4px;gap:0}footer #playChain,footer #images,footer #music,footer #apple{width:38px;padding:6px}}
-</style></head>
+.playroom{color:var(--ink);background:#fff8ec;max-height:90dvh;overflow:auto;width:min(390px,94vw)}
+.playroom[open]{animation:enter .26s both}
+.which{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 16px 26px}
+.which button{padding:22px 0;border:1px solid #e6ceb5;background:#fffefa;border-radius:18px;color:#90442e}
+.which button:last-child{background:#f0f4e4;color:#475e42;border-color:#cbd7ba}
+.which span{display:block;font-size:36px;margin-bottom:12px}
+#roomBack{margin:0;font-size:34px}
+.playmat{padding:16px 16px 22px;background:radial-gradient(ellipse at top,#fffef8,#f7edda)}
+.playmat svg{max-width:95%;height:min(20dvh,145px);display:block;margin:auto}
+#tHead{transition:transform .36s cubic-bezier(.2,1.6,.5,1)}
+#tRound{letter-spacing:2px;font-size:13px;color:#87654a}
+.duel,#tKeys{display:flex;justify-content:center;gap:7px}
+.duel span{border-radius:16px;background:#fffcf6;padding:8px;flex:1;font-size:15px}
+.duel b{font-weight:500;color:#924328;margin-left:6px}
+#tSpeak{min-height:72px;display:grid;place-items:center;line-height:1.55;padding:10px 0}
+#tKeys button{background:#fffcf7;color:#8c402a;padding:10px 0;border:1px solid #c28d72;flex:1;border-radius:22px;min-height:44px}
+#tKeys.compass{display:grid;grid-template-columns:repeat(3,1fr);max-width:270px;margin:auto}
+.compass button:first-child{grid-column:2}.compass button:nth-child(2){grid-column:1}.compass button:nth-child(3){grid-column:3}.compass button:last-child{grid-column:2}
+.which button:hover,#tKeys button:hover{background:#f2dec3}
+@media(prefers-reduced-motion:reduce){#tHead{transition:none}}</style></head>
 <body>
 <main>
 <aside><div class="post">ふたりの記録 <span>2020 — 2026</span></div>
@@ -118,7 +137,7 @@ aside .post span{font-size:inherit}
 <button id="album" aria-label="一起看照片"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="5" width="15" height="14" rx="3"/><path d="M18 10 22 7Q23 6 23 8V16Q23 18 22 17L18 14Z"/></svg></button></header>
 <div id="log" role="log" aria-live="polite"><div class="day">六週年紀念日</div></div>
 <div id="reply"></div>
-<footer><button type="button" id="playChain" aria-haspopup="dialog" aria-label="玩成語接龍" title="玩成語接龍"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12h11M12 6.5v11" stroke="#fffaf1" stroke-width="2" stroke-linecap="round"/></svg></button><button id="music" aria-label="開啟背景音樂" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button><a id="images" href="https://photos.app.goo.gl/DbdRm8q4kYPjvr3Q7" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 相簿（新分頁）" title="Google 相簿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="15" cy="9" r="1.4"/><path d="M4 17l6-6 9 9"/></svg></a><form id="compose"><input id="message" placeholder="Aa" aria-label="輸入訊息" maxlength="120" autocomplete="off"><button aria-label="傳送訊息">♡</button></form><button id="apple" aria-label="傳送蘋果">🍎</button></footer>
+<footer><button type="button" id="playChain" aria-haspopup="dialog" aria-label="小遊戲" title="小遊戲"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12h11M12 6.5v11" stroke="#fffaf1" stroke-width="2" stroke-linecap="round"/></svg></button><button id="music" aria-label="開啟背景音樂" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button><a id="images" href="https://photos.app.goo.gl/DbdRm8q4kYPjvr3Q7" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 相簿（新分頁）" title="Google 相簿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="15" cy="9" r="1.4"/><path d="M4 17l6-6 9 9"/></svg></a><form id="compose"><input id="message" placeholder="Aa" aria-label="輸入訊息" maxlength="120" autocomplete="off"><button aria-label="傳送訊息">♡</button></form><button id="apple" aria-label="傳送蘋果">🍎</button></footer>
 <dialog id="call" aria-label="語音通話"><div class="moon">☾</div><img src="roll/55.jpg" alt="我們在車上睡著了"><h2>👶</h2><div aria-live="polite"><p>歐不，我又睡著了...</p><p hidden id="thanks">謝謝你無論什麼時候都願意等我</p></div><button aria-label="掛斷，回到聊天" id="hang"></button></dialog>
 <dialog id="viewer" aria-label="我們的相簿"><img alt="我們的照片"><div><button id="prev">上一張</button><button id="close">回到聊天</button><button id="next">下一張</button></div></dialog>
 </section></main>
@@ -199,7 +218,68 @@ const bg=document.querySelector('audio'), previews=[], full=document.createEleme
      a.onfinish=a.oncancel=()=>h.remove();
    }
  });
-})();</script><dialog id="idioms" aria-labelledby="chain-title">
+})();</script><dialog id="arcade" class="playroom" aria-labelledby="roomTitle">
+<div class="chain-head"><span>👶</span><strong id="roomTitle">一起玩一下</strong><button aria-label="關閉遊戲選單" type="button">×</button></div>
+<div class="which"><button id="chainStart"><span>💬</span>成語接龍</button><button id="turtleStart"><span>🐢</span>烏龜烏龜翹</button></div></dialog>
+<dialog id="turtle" class="playroom" aria-labelledby="turtleTitle">
+<div class="chain-head"><button type="button" id="roomBack" aria-label="遊戲選單">‹</button><strong id="turtleTitle">烏龜烏龜翹</strong><button aria-label="離開烏龜烏龜翹" id="quitT">×</button></div>
+<section class="playmat">
+<div id="tRound"></div>
+<svg viewBox="0 0 300 145" width="280" aria-hidden="true">
+<ellipse cx="150" cy="128" rx="81" ry="7" fill="#846237" opacity=".12"/>
+<g stroke="#496653" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#acc595" d="M98 94Q52 97 61 109T100 111L103 124Q115 139 128 119H172Q185 139 197 124L200 111Q239 121 239 109T202 94Z"/>
+<path fill="#699875" d="M86 110Q96 53 150 53T214 110Z"/>
+<path fill="none" d="M95 86L123 96L120 114M205 86L177 96L180 114M123 96L150 75L177 96"/>
+<rect x="79" y="106" width="142" height="14" rx="7" fill="#dcc685"/>
+<g id="tHead"><path fill="#b8d4a6" d="M108 62Q108 24 150 24T192 62Q196 94 150 94T108 62Z"/>
+<g stroke="none"><ellipse cx="129" cy="57" rx="3.5" ry="5" fill="#45392c"/><ellipse cx="171" cy="57" rx="3.5" ry="5" fill="#45392c"/><ellipse cx="121" cy="68" rx="8" ry="4" fill="#eea78e"/><ellipse cx="179" cy="68" rx="8" ry="4" fill="#eea78e"/></g>
+<path d="M143 67Q150 74 157 67" fill="none"/></g></g></svg>
+<div class="duel"><span>妳 <b id="hers">？</b></span><span>👶 <b id="his">？</b></span></div>
+<div id="tSpeak" aria-live="polite"></div><div id="tKeys"></div>
+</section></dialog>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),room=el('arcade'),game=el('turtle'),keys=el('tKeys'),voice=el('tSpeak'),head=el('tHead');
+ el('playChain').onclick=()=>room.showModal();
+ room.querySelector('.chain-head button').onclick=()=>room.close();
+ el('quitT').onclick=()=>game.close();
+ el('roomBack').onclick=()=>{game.close();room.showModal()};
+ el('turtleStart').onclick=()=>{room.close();game.showModal();if(!keys.childElementCount)start()};
+ const hands=['✊ 石頭','✋ 布','✌️ 剪刀'],dirs=['↑ 上','← 左','→ 右','↓ 下'],moves=['0,-19','-29,0','29,0','0,17'];
+ let count,attack,opponent;
+ function buttons(names,click,kind=''){
+   keys.className=kind;keys.replaceChildren();
+   names.forEach((txt,i)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=()=>click(i);keys.append(b)});
+ }
+ function pick(n){return Math.floor(Math.random()*n)}
+ function pair(a,b){el('hers').textContent=a;el('his').textContent=b}
+ function start(){count=1;fists()}
+ function fists(){
+   head.removeAttribute('transform');pair('？','？');el('tRound').textContent='第 '+count+' 回合';
+   voice.textContent='老婆，先來猜拳！贏的人指方向，另一個人要躲開哦。';
+   opponent=pick(3);buttons(hands,throwHand)
+ }
+ function throwHand(i){
+   const them=opponent;pair(hands[i],hands[them]);
+   if(i===them){voice.textContent='我們也太有默契了吧！平手，再猜一次。';opponent=pick(3);return}
+   attack=(i-them+3)%3===1;opponent=pick(4);
+   voice.textContent=attack?'妳贏了！指一個方向，猜猜我會往哪裡躲？':'換我指囉！妳要往哪裡躲？';
+   buttons(dirs,point,'compass')
+ }
+ function point(i){
+   const same=i===opponent;
+   pair((attack?'指 ':'躲 ')+dirs[i],(attack?'躲 ':'指 ')+dirs[opponent]);
+   head.setAttribute('transform','translate('+moves[attack?opponent:i]+')');
+   if(!same){
+     voice.textContent=attack?'嘿嘿，我躲掉了！再猜一次拳。':'被妳躲過了！再來一次。';
+     buttons(['下一回合'],()=>{count++;fists()});return
+   }
+   voice.textContent=attack?'老婆贏了！我躲來躲去，最後還是被妳抓到了。':'抓到妳啦！可是老婆，這次換我等妳來抓我。';
+   buttons(['再玩一次','回到聊天'],i=>i?game.close():start())
+ }
+})();
+</script><dialog id="idioms" aria-labelledby="chain-title">
 <div class="chain-head"><span>👶</span><strong id="chain-title">成語接龍</strong><button aria-label="回到聊天" id="backChat">×</button></div>
 <div id="chain-log" aria-live="polite"></div>
 <div id="chain-prompt"></div><div id="chain-choices"></div>
@@ -243,7 +323,7 @@ function render(){
  });
 }
 function reset(){if(locked)return;step=0;history.replaceChildren();line('老婆，陪我玩三回合好不好？我先！');line('一見鍾情',false,true);render()}
-document.querySelector('#playChain').onclick=()=>{box.showModal();if(!history.childElementCount)reset();history.scrollTop=history.scrollHeight};
+document.querySelector('#chainStart').onclick=()=>{document.querySelector('#arcade').close();box.showModal();if(!history.childElementCount)reset();history.scrollTop=history.scrollHeight};
 document.querySelector('#backChat').onclick=()=>box.close();
 })();
 </script></body></html>
