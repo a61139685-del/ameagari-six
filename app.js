@@ -8,7 +8,14 @@ function msg(text,mine=false,pic=false){
  const row=document.createElement('div');row.className='row'+(mine?' mine':'');
  if(!mine){const avatar=document.createElement('img');avatar.src=$('header .avatar').src;avatar.alt='';avatar.className='avatar';row.append(avatar)}
  const item=document.createElement(pic?'img':'div');
- if(pic){item.src='roll/'+text+'.jpg';item.alt='我們的合照';item.className='snap'}
+ if(pic){item.src='roll/'+text+'.jpg';item.alt='我們的合照';item.className='snap';
+ if(text==='gaze'||text==='wish'){
+   item.alt=text==='gaze'?'戴著口罩對望的我們':'十鼓的約定，2022 年 4 月 16 日的許願木牌';
+   item.classList.add('answer-photo');item.width=text==='gaze'?1050:1200;item.height=text==='gaze'?1387:1600;
+   item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-haspopup','dialog');
+   item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}};
+ }
+ }
  else{item.className='bubble';if(text===null){item.classList.add('dots');item.innerHTML='<b></b><b></b><b></b>'}else item.textContent=text}
  row.append(item);
  if(mine){const avatar=new Image();avatar.src='roll/her.jpg';avatar.alt='';avatar.className='avatar';row.append(avatar)}
@@ -26,8 +33,8 @@ async function ask(i){
  choices.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v;$('.options').append(b);b.onclick=async()=>{
  reply.replaceChildren();msg(v,true);
  if(j!==i){await say(i?'再算算看，離那天還有多久？':'再想一下，那天有海風喔。');return options()}
- if(!i){await say('對！就是漁光島。');msg(37,false,true)}
- else{await say('嗯，還有五年。到時候要一起去喔。');msg(4,false,true);await secret()}
+ if(!i){await say('對！就是漁光島。');msg('gaze',false,true)}
+ else{await say('嗯，還有五年。到時候要一起去喔。');msg('wish',false,true);await secret()}
  await ask(i+1)
  }});bottom()
  }options()
