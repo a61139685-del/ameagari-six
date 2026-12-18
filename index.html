@@ -51,11 +51,42 @@ aside .post span{font-size:inherit}
 .pair [data-clip]:after{font-size:8px;left:8%;padding:0 4px}
 #enlarge video{display:block;cursor:auto;width:min(88vw,850px,117dvh);aspect-ratio:720/490;max-height:80dvh}
 #enlarge button{z-index:2}
+
+#log .bubble:not(.dots){position:relative;touch-action:manipulation}
+#log .liked:after{content:'♥';position:absolute;right:-7px;bottom:-7px;line-height:21px;text-align:center;font-size:15px;width:23px;border-radius:14px;background:#fff9ee;color:#d25a42;box-shadow:0 1px 5px #74452b32}
+#log .mine .liked:after{right:auto;left:-7px}
+.row .tiny-line{display:none}
+@media(max-width:800px){.row .tiny-line{display:block;position:absolute;width:14%;left:39%;bottom:-4%;color:#af503c;pointer-events:none;filter:drop-shadow(0 1px 1px white)}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes lay{0%{opacity:0;scale:1.09;rotate:5deg;translate:0 -13px}75%{opacity:1;scale:.985}100%{scale:1;rotate:0deg;translate:0 0}}
+ @keyframes settle{from{scale:1.16;opacity:0;rotate:-6deg}75%{scale:.98;opacity:1}to{scale:1}}
+ @keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes beat{0%,100%{scale:1}35%{scale:1.14}60%{scale:1.02}78%{scale:1.09}}
+ @keyframes sway{from{rotate:-9deg}to{rotate:9deg}}
+ @keyframes sprout{from{scale:.4;opacity:0}60%{scale:1.2}to{scale:1;opacity:1}}
+ .print{animation:lay .55s cubic-bezier(.22,.65,.26,1) var(--delay,0s) backwards}
+ .spring{--delay:.13s}.rain{--delay:.26s}.grad{--delay:.39s}
+ aside figure{animation:settle .53s .62s backwards;transition:transform .35s}
+ aside .stamp{animation:settle .38s 1.42s backwards}
+ .thread path,.tiny-line path{stroke-dasharray:1;animation:ink 1.2s .83s ease-in-out backwards}
+ .tiny-line,.thread{animation:beat .9s 2.06s}
+ .row .welcome{animation:settle .52s .1s backwards}
+ #enlarge[open]{animation:settle .28s ease-out}
+ #log .liked:after{animation:sprout .35s both}
+ #music.playing svg{animation:sway .65s ease-in-out infinite alternate}
+ #reply .options button{animation:enter .32s backwards}
+ #reply .options button:nth-child(2){animation-delay:.08s}
+ #reply .options button:nth-child(3){animation-delay:.16s}
+ @media(hover:hover){
+ aside figure:hover{transform:rotate(0deg) scale(1.045)}
+ #reply .options button:hover{transform:translateY(-3px)}
+ }
+}
 </style></head>
 <body>
 <main>
 <aside><div class="post">ふたりの記録 <span>2020 — 2026</span></div>
-<button class="print winter" data-clip="roll/dec18.mp4" data-date="12.18" aria-label="放大播放兩週年影片，開啟原聲" aria-haspopup="dialog"><img src="roll/dome.jpg" alt=""></button><button class="print spring"><img src="roll/march.jpg" alt="三月，我們的自拍"></button><button class="print rain"><img src="roll/44.jpg" alt="一起撐傘"></button><button class="print grad" data-clip="roll/heart17.mp4" data-date="12.17" aria-label="放大播放比愛心影片，開啟原聲" aria-haspopup="dialog"><img src="roll/heart17.jpg" alt=""></button><svg class="thread" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M3 88Q47 87 71 53C102 9 61 0 55 36C30 -5 7 50 76 65Q91 67 112 62"/></svg><figure tabindex="0" role="button" aria-label="放大手繪合照"><img src="roll/together.jpg" alt="我們與橘色愛心的手繪合照" width="1170" height="825"><figcaption>我喜歡你 <i>Six years with you.</i></figcaption></figure>
+<button class="print winter" data-clip="roll/dec18.mp4" data-date="12.18" aria-label="放大播放兩週年影片，開啟原聲" aria-haspopup="dialog"><img src="roll/dome.jpg" alt=""></button><button class="print spring"><img src="roll/march.jpg" alt="三月，我們的自拍"></button><button class="print rain"><img src="roll/44.jpg" alt="一起撐傘"></button><button class="print grad" data-clip="roll/heart17.mp4" data-date="12.17" aria-label="放大播放比愛心影片，開啟原聲" aria-haspopup="dialog"><img src="roll/heart17.jpg" alt=""></button><svg class="thread" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M3 88Q47 87 71 53C102 9 61 0 55 36C30 -5 7 50 76 65Q91 67 112 62"/></svg><figure tabindex="0" role="button" aria-label="放大手繪合照"><img src="roll/together.jpg" alt="我們與橘色愛心的手繪合照" width="1170" height="825"><figcaption>我喜歡你 <i>Six years with you.</i></figcaption></figure>
 <svg class="stamp" viewBox="0 0 140 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="82" cy="54" r="48"/><circle cx="82" cy="54" r="43"/><path d="M5 46 Q22 38 40 46T75 46 M2 53 Q22 45 40 53T75 53 M0 60 Q22 52 40 60T75 60"/><g text-anchor="middle" fill="currentColor" stroke="none"><text x="82" y="35" font-size="13" letter-spacing="1">六周年</text><text x="96" y="61" font-size="27">♡</text><text x="82" y="81" font-size="11" letter-spacing="1">WITH YOU</text></g></svg>
 </aside>
 <section id="chat"><header><img class="avatar" src="roll/him.jpg" alt=""><div><strong>👶</strong><small>給妳的第六年</small></div>
@@ -121,4 +152,26 @@ const bg=document.querySelector('audio'), previews=[], full=document.createEleme
  new MutationObserver(sync).observe(document.querySelector('#cinema'),{attributes:true,attributeFilter:['hidden']});
  window.addEventListener('resize',sync);document.addEventListener('visibilitychange',sync);sync();
 })();
-</script></body></html>
+(()=>{
+ const log=document.querySelector('#log'),music=document.querySelector('#music'),bg=document.querySelector('audio');
+ const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+ const tiny=document.querySelector('.thread').cloneNode(true);
+ tiny.setAttribute('class','tiny-line');document.querySelector('.pair')?.after(tiny);
+ for(const event of ['playing','pause','ended'])bg.addEventListener(event,()=>music.classList.toggle('playing',!bg.paused));
+ let prev=null, time=0;
+ log.addEventListener('click',e=>{
+   const bubble=e.target.closest('.bubble:not(.dots)');
+   const now=performance.now();
+   if(!bubble||prev!==bubble||now-time>370){prev=bubble;time=now;return}
+   prev=null;
+   if(!bubble.classList.toggle('liked')||!motion.matches)return;
+   const r=bubble.getBoundingClientRect();
+   for(let i=0;i<6;i++){
+     const h=document.createElement('span');h.textContent='♥';h.setAttribute('aria-hidden','true');
+     h.style.cssText='position:fixed;z-index:12;pointer-events:none;left:'+Math.min(r.right-16,innerWidth-52)+'px;top:'+r.top+'px;font-size:'+(12+i%3*4)+'px;color:'+['#ca553e','#ed996a','#d87a75'][i%3];
+     document.body.append(h);
+     const a=h.animate([{transform:'scale(.3)',opacity:0},{opacity:1,offset:.23},{transform:'translate('+(i*16-42)+'px,'+(-52-i%3*20)+'px) rotate('+(i*10-25)+'deg)',opacity:0}],{duration:840,delay:i*33,fill:'both',easing:'ease-out'});
+     a.onfinish=a.oncancel=()=>h.remove();
+   }
+ });
+})();</script></body></html>
