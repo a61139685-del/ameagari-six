@@ -114,6 +114,10 @@ header .avatar.hold{animation:ring 2s linear forwards}
 #night h2{font:16px sans-serif;letter-spacing:1px;color:#f1dcbf;margin:0 0 26px}
 #night p{width:fit-content;line-height:1.8;white-space:pre-line;background:#292522;border-radius:18px 18px 18px 4px;padding:11px 17px;margin:9px 0;font-size:clamp(16px,4vw,19px)}
 #night button{display:block;margin:24px auto 0;padding:13px 24px;border-radius:28px;background:#ffefda;color:#673821}
+#night button.farewell{display:flex;align-items:flex-end;gap:9px;margin:9px auto 0 0;padding:0;background:transparent;color:inherit;text-align:left;font:inherit}
+#night .farewell span:last-child{background:#292522;line-height:1.8;border-radius:18px 18px 18px 4px;padding:11px 17px;font-size:clamp(16px,4vw,19px)}
+#night .farewell span:first-child{display:grid;place-items:center;background:#453932;width:32px;height:32px;border-radius:50%;font-size:20px}
+#night .farewell:hover span:last-child,#night .farewell:focus-visible span:last-child{background:#47392f}
 #night section>*{animation:enter .65s both}
 @media(prefers-reduced-motion:reduce){.fruit{transform:translateY(-45px)}}
 `;
@@ -205,7 +209,7 @@ async function ending(){
  if(token!==generation)return;
  const el=document.createElement(panel.children.length?'p':'h2');el.textContent=text;panel.append(el);await wait(ms)
  }
- const back=document.createElement('button');back.textContent='老婆晚安。';back.onclick=()=>location.reload();panel.append(back);
+ const back=document.createElement('button');back.className='farewell';back.innerHTML='<span aria-hidden="true">👶</span><span>老婆晚安。</span>';back.onclick=()=>location.reload();panel.append(back);
  const replay=$('#again');replay.hidden=false;replay.style.cssText='background:transparent;color:#e7cbb5;font-size:14px;margin-top:4px';panel.append(replay);
  replay.onclick=()=>{generation++;night.hidden=true;end.append(replay);movie.currentTime=0;unlockSound();play()}
 }
