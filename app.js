@@ -16,7 +16,7 @@ function msg(text,mine=false,pic=false){
    item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}};
  }
  }
- else{item.className='bubble';if(text===null){item.classList.add('dots');item.innerHTML='<b></b><b></b><b></b>'}else item.textContent=text}
+ else{item.className='bubble';if(text===null){item.classList.add('dots');item.setAttribute('aria-hidden','true');item.innerHTML='<b></b><b></b><b></b>'}else item.textContent=text}
  row.append(item);
  if(mine){const avatar=new Image();avatar.src='roll/her.jpg';avatar.alt='';avatar.className='avatar';row.append(avatar)}
  log.append(row);bottom();return row
@@ -26,15 +26,17 @@ new ResizeObserver(bottom).observe(log);
 async function say(t,delay=650){const r=msg(null);await wait(delay);r.remove();return msg(t)}
 const qs=['我們第一次約會是在哪裡！','距離我們在十鼓的約定，\n還有多久才完成？','我們的情侶衣，妳想到哪三件？'];
 async function ask(i){
- await say(qs[i]);if(i===2)return blanks();
+ await say(qs[i],i===0?1150:900);
+ await wait(390);
+ if(i===2)return blanks();
  const choices=i?['4 年','5 年','6 年']:['漁光島','麥當勞','電影院'];
  function options(){
  reply.innerHTML='<label>第 '+(i+1)+' 題 ／ 共 4 題　·　點一下回覆</label><div class="options"></div>';
  choices.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v;$('.options').append(b);b.onclick=async()=>{
  reply.replaceChildren();msg(v,true);
  if(j!==i){await say(i?'再算算看，離那天還有多久？':'再想一下，那天有海風喔。');return options()}
- if(!i){await say('對！就是漁光島。');msg('gaze',false,true)}
- else{await say('嗯，還有五年。到時候要一起去喔。');msg('wish',false,true);await secret()}
+ if(!i){await say('對！就是漁光島。');await wait(720);msg('gaze',false,true);await wait(920)}
+ else{await say('嗯，還有五年。到時候要一起去喔。');await wait(720);msg('wish',false,true);await wait(950);await secret()}
  await ask(i+1)
  }});bottom()
  }options()
@@ -84,12 +86,24 @@ async function play(){ $('#start').hidden=true;$('#end').hidden=true;try{await m
 $('#start').onclick=play;movie.onplaying=()=>$('#start').hidden=true;
 movie.onended=()=>$('#end').hidden=false;
 $('#again').onclick=()=>{movie.currentTime=0;play()};$('#reset').onclick=()=>location.reload();
-msg('老婆早安!今天也要一起加油哦');const firstPhoto=msg(13,false,true).querySelector('.snap');
+const welcomeRow=msg(13,false,true);
+welcomeRow.hidden=true;
+const firstPhoto=welcomeRow.querySelector('.snap');
 firstPhoto.classList.add('welcome');
 const narrow=matchMedia('(max-width:800px)');
 function cover(){firstPhoto.src=narrow.matches?'roll/together.jpg':'roll/13.jpg';firstPhoto.alt=narrow.matches?'我們的手繪合照':'我們一起比愛心'}
 cover();narrow.addEventListener?.('change',cover);
-(async()=>{await say('老婆我問妳哦',520);await ask(0)})();
+async function opening(){
+ await say('老婆早安!今天也要一起加油哦',850);
+ await wait(950);
+ log.append(welcomeRow);welcomeRow.hidden=false;bottom();
+ document.dispatchEvent(new Event('welcome-photo'));
+ await wait(1380);
+ await say('老婆我問妳哦',780);
+ await wait(700);
+ await ask(0);
+}
+opening();
 const callBox=$('#call'),thanks=$('#thanks'),viewer=$('#viewer');let timer,idx=0;
 $('#hang').innerHTML=$('#phone').innerHTML;
 $('#phone').onclick=()=>{
