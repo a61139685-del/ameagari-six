@@ -10,7 +10,9 @@ function msg(text,mine=false,pic=false){
  const item=document.createElement(pic?'img':'div');
  if(pic){item.src='roll/'+text+'.jpg';item.alt='我們的合照';item.className='snap'}
  else{item.className='bubble';if(text===null){item.classList.add('dots');item.innerHTML='<b></b><b></b><b></b>'}else item.textContent=text}
- row.append(item);log.append(row);bottom();return row
+ row.append(item);
+ if(mine){const avatar=new Image();avatar.src='roll/her.jpg';avatar.alt='';avatar.className='avatar';row.append(avatar)}
+ log.append(row);bottom();return row
 }
 function bottom(){log.scrollTop=log.scrollHeight}
 new ResizeObserver(bottom).observe(log);
@@ -75,7 +77,11 @@ async function play(){ $('#start').hidden=true;$('#end').hidden=true;try{await m
 $('#start').onclick=play;movie.onplaying=()=>$('#start').hidden=true;
 movie.onended=()=>$('#end').hidden=false;
 $('#again').onclick=()=>{movie.currentTime=0;play()};$('#reset').onclick=()=>location.reload();
-msg('老婆早安!今天也要一起加油哦');msg(13,false,true);
+msg('老婆早安!今天也要一起加油哦');const firstPhoto=msg(13,false,true).querySelector('.snap');
+firstPhoto.classList.add('welcome');
+const narrow=matchMedia('(max-width:800px)');
+function cover(){firstPhoto.src=narrow.matches?'roll/together.jpg':'roll/13.jpg';firstPhoto.alt=narrow.matches?'我們的手繪合照':'我們一起比愛心'}
+cover();narrow.addEventListener?.('change',cover);
 (async()=>{await say('老婆我問妳哦',520);await ask(0)})();
 const callBox=$('#call'),thanks=$('#thanks'),viewer=$('#viewer');let timer,idx=0;
 $('#hang').innerHTML=$('#phone').innerHTML;
