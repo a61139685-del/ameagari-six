@@ -6,7 +6,7 @@ header .avatar,.row .avatar{object-position:center 32%;background:#fff}
 .row.mine .avatar{margin-left:0;object-position:center 40%}
 .mine .bubble{max-width:calc(100% - 44px)}
 @media(max-width:800px){.snap.welcome{aspect-ratio:1170/825;object-fit:contain;background:white;width:min(75%,33dvh,325px)}}
-</style></head>
+#images{color:var(--rust);display:grid;place-items:center;width:42px;height:42px;padding:8px;border-radius:50%}#images:hover{background:#f3e4d6}</style></head>
 <body>
 <main>
 <aside><div class="post">ふたりの記録 <span>2020 — 2026</span></div>
@@ -18,7 +18,7 @@ header .avatar,.row .avatar{object-position:center 32%;background:#fff}
 <button id="album" aria-label="一起看照片"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="5" width="15" height="14" rx="3"/><path d="M18 10 22 7Q23 6 23 8V16Q23 18 22 17L18 14Z"/></svg></button></header>
 <div id="log" role="log" aria-live="polite"><div class="day">六週年紀念日</div></div>
 <div id="reply"></div>
-<footer><button id="music" aria-label="開啟背景音樂" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button><button id="images" aria-label="開啟相簿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="15" cy="9" r="1.4"/><path d="M4 17l6-6 9 9"/></svg></button><form id="compose"><input id="message" placeholder="Aa" aria-label="輸入訊息" maxlength="120" autocomplete="off"><button aria-label="傳送訊息">♡</button></form><button id="apple" aria-label="傳送蘋果">🍎</button></footer>
+<footer><button id="music" aria-label="開啟背景音樂" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button><a id="images" href="https://photos.app.goo.gl/DbdRm8q4kYPjvr3Q7" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 相簿（新分頁）" title="Google 相簿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="15" cy="9" r="1.4"/><path d="M4 17l6-6 9 9"/></svg></a><form id="compose"><input id="message" placeholder="Aa" aria-label="輸入訊息" maxlength="120" autocomplete="off"><button aria-label="傳送訊息">♡</button></form><button id="apple" aria-label="傳送蘋果">🍎</button></footer>
 <dialog id="call" aria-label="語音通話"><div class="moon">☾</div><img src="roll/55.jpg" alt="我們在車上睡著了"><h2>👶</h2><div aria-live="polite"><p>歐不，我又睡著了...</p><p hidden id="thanks">謝謝你無論什麼時候都願意等我</p></div><button aria-label="掛斷，回到聊天" id="hang"></button></dialog>
 <dialog id="viewer" aria-label="我們的相簿"><img alt="我們的照片"><div><button id="prev">上一張</button><button id="close">回到聊天</button><button id="next">下一張</button></div></dialog>
 </section></main>
@@ -27,4 +27,4 @@ header .avatar,.row .avatar{object-position:center 32%;background:#fff}
 <div id="letter" hidden></div>
 <div id="cinema" hidden><video playsinline controls preload="none" src="ame.mp4" poster="roll/13.jpg"></video><button id="start" hidden>播放我們的影片</button><div id="end" hidden><h1 style="font-size:clamp(22px,5vw,34px);margin:0 0 26px">老婆我愛你，老婆晚安！</h1><button id="again">再看一次</button><button id="reset">回到最初的訊息</button></div></div>
 </section>
-<audio src="guitar.m4a" loop preload="none"></audio><script src="app.js?v=portrait6"></script></body></html>
+<audio src="guitar.m4a" loop preload="none"></audio><script src="app.js?v=portraitAlbum"></script></body></html>

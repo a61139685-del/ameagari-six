@@ -92,7 +92,7 @@ $('#phone').onclick=()=>{
 $('#hang').onclick=()=>callBox.close();
 callBox.onclose=()=>{clearTimeout(timer);thanks.hidden=true};
 function photo(n){idx=(n+ids.length)%ids.length;$('#viewer img').src=photos[idx].src}
-$('#album').onclick=$('#images').onclick=()=>{photo(0);viewer.showModal()};
+$('#album').onclick=()=>{photo(0);viewer.showModal()};
 $('#close').onclick=()=>viewer.close();$('#next').onclick=()=>photo(idx+1);$('#prev').onclick=()=>photo(idx-1);
 function sendLocal(t){if(!t)return;msg(t,true);const r=document.createElement('div');r.className='receipt';r.textContent='已讀';log.append(r);bottom()}
 const css=document.createElement('style');
