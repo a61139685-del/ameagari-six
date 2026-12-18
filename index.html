@@ -90,6 +90,22 @@ aside .post span{font-size:inherit}
  #log .row:has(.dots){animation:enter .18s ease-out backwards}
  #log .row:has(.welcome) .welcome{animation:none}
 }
+
+#idioms{background:#faf3e7;color:var(--ink);max-height:88dvh;width:min(410px,94vw);padding:0;text-align:left}
+#idioms[open]{display:flex;flex-direction:column}
+.chain-head{display:flex;align-items:center;gap:10px;background:#fffaf2;padding:10px 12px 10px 20px;border-bottom:1px solid #ecdcca}
+.chain-head span{font-size:26px}
+.chain-head button{font-size:26px;margin-left:auto;width:42px;height:42px;color:var(--rust)}
+#chain-log{display:flex;flex-direction:column;align-items:start;padding:18px 16px;gap:7px;height:min(44dvh,386px);overflow:auto;overscroll-behavior:contain}
+#chain-log div{padding:9px 14px;background:#fffefa;border-radius:17px 17px 17px 4px;max-width:87%;line-height:1.55;animation:enter .25s both}
+#chain-log .chain-me{align-self:end;color:white;background:#ac4f35;border-radius:17px 17px 4px 17px}
+#chain-log b{border-bottom:2px solid #e7af62}
+#chain-prompt{text-align:center;font-size:14px;color:#785a48;padding:10px 0}
+#chain-choices{display:flex;gap:6px;padding:0 12px 18px}
+#chain-choices button{flex:1;background:#fffcf7;border:1px solid #c28d72;border-radius:22px;padding:10px 0;color:#944329;font-size:clamp(14px,4vw,16px);min-height:44px}
+#chain-choices button:disabled{opacity:.45}
+#chain-choices button:enabled:hover{background:#ae5039;color:white}
+@media(max-width:360px){footer{padding-inline:4px;gap:0}footer #playChain,footer #images,footer #music,footer #apple{width:38px;padding:6px}}
 </style></head>
 <body>
 <main>
@@ -102,7 +118,7 @@ aside .post span{font-size:inherit}
 <button id="album" aria-label="一起看照片"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="5" width="15" height="14" rx="3"/><path d="M18 10 22 7Q23 6 23 8V16Q23 18 22 17L18 14Z"/></svg></button></header>
 <div id="log" role="log" aria-live="polite"><div class="day">六週年紀念日</div></div>
 <div id="reply"></div>
-<footer><button id="music" aria-label="開啟背景音樂" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button><a id="images" href="https://photos.app.goo.gl/DbdRm8q4kYPjvr3Q7" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 相簿（新分頁）" title="Google 相簿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="15" cy="9" r="1.4"/><path d="M4 17l6-6 9 9"/></svg></a><form id="compose"><input id="message" placeholder="Aa" aria-label="輸入訊息" maxlength="120" autocomplete="off"><button aria-label="傳送訊息">♡</button></form><button id="apple" aria-label="傳送蘋果">🍎</button></footer>
+<footer><button type="button" id="playChain" aria-haspopup="dialog" aria-label="玩成語接龍" title="玩成語接龍"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 12h11M12 6.5v11" stroke="#fffaf1" stroke-width="2" stroke-linecap="round"/></svg></button><button id="music" aria-label="開啟背景音樂" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button><a id="images" href="https://photos.app.goo.gl/DbdRm8q4kYPjvr3Q7" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 相簿（新分頁）" title="Google 相簿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="15" cy="9" r="1.4"/><path d="M4 17l6-6 9 9"/></svg></a><form id="compose"><input id="message" placeholder="Aa" aria-label="輸入訊息" maxlength="120" autocomplete="off"><button aria-label="傳送訊息">♡</button></form><button id="apple" aria-label="傳送蘋果">🍎</button></footer>
 <dialog id="call" aria-label="語音通話"><div class="moon">☾</div><img src="roll/55.jpg" alt="我們在車上睡著了"><h2>👶</h2><div aria-live="polite"><p>歐不，我又睡著了...</p><p hidden id="thanks">謝謝你無論什麼時候都願意等我</p></div><button aria-label="掛斷，回到聊天" id="hang"></button></dialog>
 <dialog id="viewer" aria-label="我們的相簿"><img alt="我們的照片"><div><button id="prev">上一張</button><button id="close">回到聊天</button><button id="next">下一張</button></div></dialog>
 </section></main>
@@ -183,4 +199,51 @@ const bg=document.querySelector('audio'), previews=[], full=document.createEleme
      a.onfinish=a.oncancel=()=>h.remove();
    }
  });
-})();</script></body></html>
+})();</script><dialog id="idioms" aria-labelledby="chain-title">
+<div class="chain-head"><span>👶</span><strong id="chain-title">成語接龍</strong><button aria-label="回到聊天" id="backChat">×</button></div>
+<div id="chain-log" aria-live="polite"></div>
+<div id="chain-prompt"></div><div id="chain-choices"></div>
+</dialog>
+<script>
+(()=>{
+const box=document.querySelector('#idioms'), history=box.querySelector('#chain-log'), choices=box.querySelector('#chain-choices'), prompt=box.querySelector('#chain-prompt');
+const rounds=[
+ ['情投意合','天長地久','情投意合','兩小無猜'],
+ ['合二為一','合二為一','一往情深','相見恨晚'],
+ ['一見傾心','朝朝暮暮','比翼雙飛','一見傾心']
+];
+let step=0,locked=false;
+function line(txt,mine=false,mark=false){
+ const b=document.createElement('div');b.className=mine?'chain-me':'chain-him';
+ if(mark){b.textContent=txt.slice(0,-1);const last=document.createElement('b');last.textContent=txt.slice(-1);b.append(last)}
+ else b.textContent=txt;
+ history.append(b);history.scrollTop=history.scrollHeight;
+}
+function option(txt,action){
+ const b=document.createElement('button');b.textContent=txt;b.onclick=()=>action(b);choices.append(b);
+}
+function render(){
+ choices.replaceChildren();
+ const last=(step?rounds[step-1][0]:'一見鍾情').slice(-1);
+ prompt.textContent='第 '+(step+1)+'／3 回合　接「'+last+'」開頭的成語';
+ for(const word of rounds[step].slice(1))option(word,async b=>{
+  if(locked)return;
+  if(word!==rounds[step][0]){b.disabled=true;prompt.textContent='再試試看，第一個字是「'+last+'」哦！';return}
+  locked=true;line(word,true,step<2);step++;choices.replaceChildren();prompt.textContent=step===3?'👶 正在輸入⋯':'接對了！';
+  await new Promise(r=>setTimeout(r,step===3?850:420));
+  if(step<3)render();
+  else{
+    line('最後一個換我接！');line('心心相印 ♡');
+    
+    if(box.open)await new Promise(r=>setTimeout(r,900));
+    line('老婆，六年了。從漁光島那天到現在，跟妳約會，我還是會期待好久。');
+    prompt.textContent='三題都接對了！';option('再玩一次',reset);option('回到聊天',()=>box.close());
+  }
+  locked=false;
+ });
+}
+function reset(){if(locked)return;step=0;history.replaceChildren();line('老婆，陪我玩三回合好不好？我先！');line('一見鍾情',false,true);render()}
+document.querySelector('#playChain').onclick=()=>{box.showModal();if(!history.childElementCount)reset();history.scrollTop=history.scrollHeight};
+document.querySelector('#backChat').onclick=()=>box.close();
+})();
+</script></body></html>
