@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fffaf1"><title>有一封訊息給妳</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<aside><div class="post">ふたりの記録 <span>2020 — 2026</span></div>
+<figure><img src="roll/44.jpg" alt="我們在雨傘下"><figcaption>雨停以前 <i>Six years with you.</i></figcaption></figure>
+<svg class="stamp" viewBox="0 0 140 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="82" cy="54" r="48"/><circle cx="82" cy="54" r="43"/><path d="M5 46 Q22 38 40 46T75 46 M2 53 Q22 45 40 53T75 53 M0 60 Q22 52 40 60T75 60"/><g text-anchor="middle" fill="currentColor" stroke="none"><text x="82" y="35" font-size="13" letter-spacing="1">六周年</text><text x="96" y="61" font-size="27">♡</text><text x="82" y="81" font-size="11" letter-spacing="1">WITH YOU</text></g></svg>
+</aside>
+<section id="chat"><header><img class="avatar" src="roll/33.jpg" alt=""><div><strong>瑋翔</strong><small>給妳的第六年</small></div>
+<button id="phone" aria-label="語音通話" title="語音通話"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 2c.8-.1 1.3.2 1.7 1l1.8 4.1c.3.7.2 1.3-.3 1.9l-1.6 1.7a16 16 0 0 0 5.8 5.8l1.8-1.6c.6-.5 1.2-.6 1.9-.3l4 1.9c.8.4 1.1.9 1 1.8-.3 2.3-2.3 4-4.6 3.8C10 21.5 2.5 14 2 6.5 1.9 4.2 3.6 2.4 6 2Z"/></svg></button>
+<button id="album" aria-label="一起看照片"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="5" width="15" height="14" rx="3"/><path d="M18 10 22 7Q23 6 23 8V16Q23 18 22 17L18 14Z"/></svg></button></header>
+<div id="log" role="log" aria-live="polite"><div class="day">六週年紀念日</div></div>
+<div id="reply"></div>
+<footer><button id="music" aria-label="開啟背景音樂" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></svg></button><button id="images" aria-label="開啟相簿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="15" cy="9" r="1.4"/><path d="M4 17l6-6 9 9"/></svg></button><form id="compose"><input id="message" placeholder="Aa" aria-label="輸入訊息" maxlength="120" autocomplete="off"><button aria-label="傳送訊息">♡</button></form><button id="apple" aria-label="傳送蘋果">🍎</button></footer>
+<dialog id="call" aria-label="語音通話"><div class="moon">☾</div><img src="roll/55.jpg" alt="我們在車上睡著了"><h2>瑋翔</h2><div aria-live="polite"><p>歐不，我又睡著了...</p><p hidden id="thanks">謝謝你無論什麼時候都願意等我</p></div><button aria-label="掛斷，回到聊天" id="hang"></button></dialog>
+<dialog id="viewer" aria-label="我們的相簿"><img alt="我們的照片"><div><button id="prev">上一張</button><button id="close">回到聊天</button><button id="next">下一張</button></div></dialog>
+</section></main>
+<section id="stage" hidden>
+<div id="montage"><img id="slide" alt=""><span id="year"></span></div>
+<div id="letter" hidden></div>
+<div id="cinema" hidden><video playsinline controls preload="none" src="ame.mp4" poster="roll/13.jpg"></video><button id="start" hidden>播放我們的影片</button><div id="end" hidden><h1>六週年快樂。</h1><p>下一張照片，也一起拍吧。</p><button id="again">再看一次</button><button id="reset">回到最初的訊息</button></div></div>
+</section>
+<audio src="guitar.m4a" loop preload="none"></audio><script src="app.js"></script></body></html>
