@@ -326,7 +326,7 @@ function option(txt,action){
  const b=document.createElement('button');b.textContent=txt;b.onclick=()=>action(b);choices.append(b);
 }
 
-function status(){return '已接 '+step+'／5　'+(need?'換妳接「'+need+'」':'換妳起頭')}
+function status(){return (need?'換妳接「'+need+'」':'換妳起頭')}
 function reset(){
  prepare();if(!dictionary.size){prompt.textContent='詞庫還沒載好，請重新整理網頁。';return}
  step=0;used.clear();history.replaceChildren();choices.replaceChildren();
@@ -337,7 +337,7 @@ function reset(){
  option('提示',()=>{
   const list=need?free(starts,need):favourites.filter(x=>dictionary.has(x)&&!used.has(x));
   const suggestion=shuffledPick(favourites.filter(x=>list.includes(x)))||shuffledPick(list);
-  if(suggestion)prompt.textContent='提示　'+suggestion+'　·　已接 '+step+'／5';
+  if(suggestion)prompt.textContent='提示　'+suggestion;
  });
  hint=choices.lastChild;option('送出',submit);send=choices.lastChild;
  field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit()}};
@@ -352,10 +352,10 @@ async function submit(){
  if(need&&word[0]!==need){prompt.textContent='第一個字要是「'+need+'」哦！';return}
  if(!dictionary.has(word)){prompt.textContent='詞庫裡找不到這個成語，換一個試試看。';return}
  locked=true;used.add(word);step++;field.value='';field.readOnly=hint.disabled=send.disabled=true;
- line(word,true,step<5);prompt.textContent='👶 正在輸入⋯';
+ line(word,true,true);prompt.textContent='👶 正在輸入⋯';
  await new Promise(r=>setTimeout(r,step===5?1250:750));
  if(step===5){
-  line('好吧這次我輸了!');prompt.textContent='妳贏了！　5／5';choices.replaceChildren();
+  line('好吧這次我輸了!');prompt.textContent='妳贏了！';choices.replaceChildren();
   option('再玩一次',reset);option('回到聊天',()=>box.close())
  }else{
   const next=replyTo(word);
